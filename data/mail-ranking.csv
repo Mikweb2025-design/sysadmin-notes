@@ -72,6 +72,7 @@ ionos.de,ionos.de,host,de,75,B,reject,-,True,True,False,True,True,True,False
 web.de,web.de,host,de,75,B,quarantine,-,True,True,False,True,False,True,True
 apple.com,apple.com,tech,world,73,C,quarantine,~all,True,True,False,True,False,True,False
 github.com,github.com,tech,world,73,C,quarantine,~all,True,True,False,True,False,True,False
+heise.de,heise.de,news,de,73,C,quarantine,~all,True,True,False,True,False,True,False
 targobank.de,targobank.de,bank,de,73,C,quarantine,~all,True,True,False,True,False,True,False
 telekom.de,telekom.de,host,de,73,C,quarantine,~all,True,True,False,True,False,True,False
 deutschebahn.com,deutschebahn.com,shop,de,70,C,none,-all,True,True,True,True,False,True,True
@@ -89,7 +90,6 @@ poste.it,poste.it,bank,it,60,C,none,-all,True,True,True,True,False,True,False
 repubblica.it,repubblica.it,news,it,60,C,none,-all,True,True,True,True,False,True,False
 sparkasse.de,sparkasse.de,bank,de,55,C,none,-all,True,True,True,True,False,False,False
 sueddeutsche.de,sueddeutsche.de,news,de,55,C,none,-all,True,True,True,True,False,False,False
-heise.de,heise.de,news,de,53,D,none,~all,True,True,False,True,False,True,False
 ilsole24ore.com,ilsole24ore.com,news,it,53,D,none,~all,True,True,False,True,False,True,False
 lastampa.it,lastampa.it,news,it,53,D,none,~all,True,True,False,True,False,True,False
 register.it,register.it,host,it,53,D,none,~all,True,True,False,True,False,True,False

@@ -5,7 +5,7 @@
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "attribution": "Daniele Michelin, daniele-michelin.com",
  "source": "Public DNS / HTTP headers, measured from outside",
- "scanned": "2026-11-23T05:30:12+00:00",
+ "scanned": "2026-12-21T05:30:14+00:00",
  "count": 102,
  "columns": [
   {
@@ -1312,6 +1312,23 @@
    "sts": false
   },
   {
+   "domain": "heise.de",
+   "mail_domain": "heise.de",
+   "category": "news",
+   "country": "de",
+   "score": 73,
+   "grade": "C",
+   "dmarc_policy": "quarantine",
+   "spf_all": "~all",
+   "spf_single_record": true,
+   "spf": true,
+   "spf_strict": false,
+   "dmarc": true,
+   "reject": false,
+   "rua": true,
+   "sts": false
+  },
+  {
    "domain": "targobank.de",
    "mail_domain": "targobank.de",
    "category": "bank",
@@ -1598,23 +1615,6 @@
    "dmarc": true,
    "reject": false,
    "rua": false,
-   "sts": false
-  },
-  {
-   "domain": "heise.de",
-   "mail_domain": "heise.de",
-   "category": "news",
-   "country": "de",
-   "score": 53,
-   "grade": "D",
-   "dmarc_policy": "none",
-   "spf_all": "~all",
-   "spf_single_record": true,
-   "spf": true,
-   "spf_strict": false,
-   "dmarc": true,
-   "reject": false,
-   "rua": true,
    "sts": false
   },
   {

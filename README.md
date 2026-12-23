@@ -2,9 +2,9 @@
 
 Practical notes from running mail servers, Nextcloud, DNS and Linux hosts. Short, copy-paste friendly, and tested in real operation.
 
-- **149 error messages** with causes, checks and fixes (SMTP, DNS, Nextcloud, nginx, PHP, TLS …)
+- **173 error messages** with causes, checks and fixes (SMTP, DNS, Nextcloud, nginx, PHP, TLS …)
 - **8 cheat sheets** with copyable commands
-- **31 server ports** and what runs on them
+- **55 server ports** and what runs on them
 - **64 glossary terms**
 
 Everything here is generated from the data behind [daniele-michelin.com](https://daniele-michelin.com/en/), where each entry has a longer page, related guides and free tools (SPF lookup counter, DMARC generator, TLS and header checks, error explainer). German and Italian versions live there too.
@@ -31,17 +31,24 @@ Everything here is generated from the data behind [daniele-michelin.com](https:/
 |---|---|
 | [ERROR 1040 (08004): Too many connections](errors/mysql-error-1040-too-many-connections.md) | The server has reached `max_connections` and rejects every new client |
 | [ERROR 1045 (28000)](errors/mysql-1045-access-denied.md) | The server was reached, but it rejects the login: wrong password, a user that does not exist for this host, or an authentication plugin that does not allow a password |
+| [ERROR 1062 (23000): Duplicate entry '...' for key](errors/mysql-error-1062-duplicate-entry.md) | The statement would create a second row with a value that must be unique |
 | [ERROR 1064 (42000)](errors/mysql-1064-syntax-error.md) | The server did not understand the statement: the SQL is not valid – often a reserved word used as a column name, MySQL-8-only syntax on MariaDB, or an unescaped quote |
 | [ERROR 1067 (42000)](errors/mysql-1067-invalid-default-value.md) | The server rejects a column default: it is invalid for the type or conflicts with the active `sql_mode`, for example a zero date under `NO_ZERO_DATE` |
+| [ERROR 1146 (42S02): Table '...' doesn't exist](errors/mysql-error-1146-table-doesnt-exist.md) | The server cannot find a table with exactly this name in the database the query uses |
+| [ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction](errors/mysql-error-1213-deadlock-found.md) | Two or more transactions each hold a lock that the other one needs, so none can continue |
+| [ERROR 1698 (28000): Access denied for user 'root'@'localhost'](errors/mysql-error-1698-root-access-denied.md) | On many Debian and Ubuntu installs the database root account does not log in with a password but through the operating system user (plugin `auth_socket` in MySQL, `unix_socket` in MariaDB) |
 | [ERROR 2002 (HY000)](errors/mysql-error-2002-cant-connect-through-socket.md) | The client looks for the server's Unix socket file and does not find a running server there – usually the database is stopped, or client and server use different socket paths |
 | [ERROR 2003 (HY000)](errors/mysql-2003-cant-connect-10061.md) | The client reached the host but the port refused the connection: the service is not running, listens on `127.0.0.1` only, or a firewall drops the packet |
 | [FATAL: no pg_hba.conf entry for host](errors/postgresql-fatal-no-pg-hba-conf-entry-for-host.md) | The server is reachable, but its access file `pg_hba.conf` has no line that fits this client: address, user, database and SSL mode |
 | [FATAL: password authentication failed for user](errors/postgresql-fatal-password-authentication-failed.md) | The server found a matching `pg_hba.conf` line that asks for a password, and the password was not accepted |
+| [FATAL: role "..." does not exist](errors/postgresql-fatal-role-does-not-exist.md) | PostgreSQL has no role (user) with exactly this name in the cluster you connected to |
 | [FATAL: sorry, too many clients already](errors/postgres-too-many-clients.md) | PostgreSQL has used every connection slot and refuses new clients until one is freed |
+| [MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk.](errors/redis-misconf-unable-to-persist-rdb-snapshots.md) | Redis tried to write its RDB snapshot to disk, the background save failed, and because `stop-writes-on-bgsave-error` is on, Redis now rejects every write command until a save succeeds again |
 | [MySQL server has gone away](errors/mysql-server-has-gone-away-2006.md) | The client sent a query on a connection that the server had already closed |
 | [OOM command not allowed when used memory > 'maxmemory'](errors/redis-oom-command-not-allowed.md) | Memory is above `maxmemory` and the `noeviction` policy forbids evicting keys |
 | [Table is marked as crashed and should be repaired](errors/mariadb-table-is-marked-as-crashed-and-should-be-repaired.md) | The table files of a MyISAM or Aria table are inconsistent, usually because the server stopped in the middle of a write |
 | [CNAME at apex](errors/dns-cname-at-zone-apex-not-allowed.md) | A CNAME may not coexist with other records of the same name |
+| [ERR_NAME_NOT_RESOLVED](errors/err-name-not-resolved-dns-lookup-failed.md) | The browser could not resolve the hostname to an IP address |
 | [NXDOMAIN](errors/dns-nxdomain-dns-probe-finished-nxdomain.md) | The responsible name server answered authoritatively that this name does not exist |
 | [SERVFAIL](errors/dns-servfail-dnssec.md) | The resolver could not produce a valid answer – either the authoritative nameservers are not answering correctly or DNSSEC validation fails |
 | [connection timed out; no servers could be reached](errors/dig-connection-timed-out-no-servers-could-be-reached.md) | The query got no answer at all, not even a refusal |
@@ -76,32 +83,44 @@ Everything here is generated from the data behind [daniele-michelin.com](https:/
 | [502](errors/http-502-bad-gateway.md) | nginx could not get a valid response from the upstream (PHP-FPM, Node.js, Gunicorn, a Docker container) – the backend is down, unreachable or crashed |
 | [503](errors/http-503-service-unavailable-nginx.md) | The service is temporarily unavailable |
 | [504](errors/http-504-gateway-timeout.md) | nginx reached the backend but did not get a response within the configured timeout (60 seconds by default) |
+| [ERR_CONNECTION_REFUSED](errors/err-connection-refused-site-cant-be-reached.md) | The target host was reached but actively refused the connection on the requested port (a TCP reset) |
+| [ERR_CONNECTION_RESET](errors/err-connection-reset-connection-was-reset.md) | The connection was established but then aborted by a TCP RST packet |
+| [ERR_CONNECTION_TIMED_OUT](errors/err-connection-timed-out-server-took-too-long.md) | The connection attempt (TCP handshake) got no answer |
+| [ERR_EMPTY_RESPONSE](errors/err-empty-response-server-sent-no-data.md) | The connection was opened and the request sent, but the server closed it without a single byte of response |
 | [ERR_TOO_MANY_REDIRECTS](errors/err-too-many-redirects-redirect-loop.md) | Two places keep sending the browser to each other |
 | [Error 521 / 522 (origin unreachable behind CDN)](errors/http-521-522-origin-error-cdn.md) | These codes come from the CDN (for example Cloudflare), not from your server |
 | [Mixed Content: requested an insecure resource](errors/mixed-content-blocked-insecure-resource.md) | The page itself uses HTTPS, but it tries to load a script, stylesheet, font, image or request over plain HTTP |
 | [Argument list too long](errors/bash-argument-list-too-long.md) | The shell replaced `*` with every matching file name, and the list got larger than the kernel allows for one command |
 | [Bind for 0.0.0.0:80 failed: port is already allocated](errors/docker-port-already-allocated.md) | Docker cannot bind the host port because something already holds it: another container, a host service, or a stuck docker-proxy process |
+| [Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?](errors/docker-cannot-connect-to-the-docker-daemon.md) | The Docker client cannot reach the daemon through the Unix socket |
+| [Conflict. The container name is already in use](errors/docker-container-name-already-in-use.md) | Container names are unique per Docker host |
 | [Could not get lock /var/lib/dpkg/lock-frontend](errors/apt-could-not-get-lock-dpkg-lock-frontend.md) | Another process is using the package system right now, most often the automatic updater |
 | [E: Unable to locate package](errors/apt-e-unable-to-locate-package.md) | apt does not find the package in any package list it knows |
 | [EMFILE](errors/linux-too-many-open-files.md) | A process hit its file descriptor limit |
 | [ENOSPC](errors/linux-no-space-left-on-device.md) | The kernel returns ENOSPC because a filesystem resource is exhausted – not necessarily disk space, often the inodes or space held by deleted files that are still open |
 | [EROFS](errors/linux-read-only-file-system.md) | A write was refused because the filesystem is read-only |
+| [Failed to start ...: Unit ... not found.](errors/systemd-failed-to-start-unit-not-found.md) | systemd finds no unit file with exactly that name in its search paths |
 | [NO_PUBKEY – The following signatures couldn't be verified](errors/apt-nopubkey-signature.md) | apt does not know the public key that signed the repository |
 | [Out of memory](errors/linux-out-of-memory-killed-process-oom-killer.md) | The system or a cgroup ran out of memory |
 | [Permission denied (publickey)](errors/ssh-permission-denied-publickey.md) | The server only allows key login and accepted none of the keys offered |
 | [REMOTE HOST IDENTIFICATION HAS CHANGED](errors/ssh-remote-host-identification-has-changed.md) | The server presents a different host key than the one stored in your `known_hosts` |
 | [Temporary failure in name resolution](errors/temporary-failure-in-name-resolution.md) | The program asked the system resolver for an IP address and got no answer at all |
 | [Too many authentication failures](errors/ssh-too-many-authentication-failures.md) | The server counts every key your SSH agent offers as a failed attempt |
+| [bash: command not found](errors/bash-command-not-found.md) | The shell found the command neither as a builtin nor as an executable in a directory listed in `$PATH` |
 | [control process exited](errors/systemd-job-failed-control-process-exited-with-error-code.md) | systemd tried to start or reload the service and the start command (ExecStart or ExecStartPre) exited with an error |
 | [cron: job is listed but never runs](errors/cron-job-not-running.md) | Cron starts with a minimal environment |
 | [dpkg was interrupted, you must manually run 'dpkg --configure -a'](errors/dpkg-was-interrupted-configure-a.md) | A previous install or upgrade did not finish |
+| [fatal: Could not read from remote repository.](errors/git-could-not-read-from-remote-repository.md) | Git could not connect to the remote or was turned away |
 | [gzip: stdin: unexpected end of file](errors/tar-unexpected-end-of-file.md) | The archive ends in the middle of the data |
 | [is not in the sudoers file. This incident will be reported.](errors/sudo-user-is-not-in-the-sudoers-file.md) | sudo works, but the policy does not allow this user |
+| [kex_exchange_identification: Connection closed by remote host](errors/ssh-kex-exchange-identification-connection-closed.md) | The TCP connection is established, but the server hangs up before client and server have exchanged their SSH identification strings |
 | [permission denied docker.sock](errors/docker-permission-denied-docker-sock.md) | Your user may not use `/var/run/docker.sock` |
 | [port 22: Connection timed out](errors/ssh-connect-to-host-port-22-connection-timed-out.md) | Your packets get no answer at all |
 | [rsync error: some files/attrs were not transferred (code 23)](errors/rsync-code-23-partial-transfer.md) | rsync finished the run but did not copy everything |
+| [ssh: connect to host ... port 22: No route to host](errors/ssh-no-route-to-host-port-22.md) | The operating system reports EHOSTUNREACH: there is no path to the target, or a router or the host itself answered with host unreachable |
 | [ssh: connect to host port 22: Connection refused](errors/ssh-connection-refused-port-22.md) | The packet arrived and was actively rejected: no service listens on that port |
 | [start-limit-hit](errors/systemd-start-request-repeated-too-quickly.md) | The service crashed again and again in a short time, so systemd stopped restarting it to protect the system |
+| [sudo: unable to resolve host](errors/sudo-unable-to-resolve-host-hostname.md) | sudo tries to resolve the machine's own hostname and fails |
 | [wrong fs type, bad option, bad superblock](errors/mount-wrong-fs-type-bad-option-bad-superblock.md) | mount is a catch-all message |
 | [423 Locked](errors/nextcloud-file-is-locked-423.md) | Nextcloud refuses access because a lock still exists for the file in transactional file locking – usually a stale lock after an aborted upload or crash |
 | [APCu not available](errors/nextcloud-memcache-apcu-not-available-for-local-cache.md) | Nextcloud is configured to use APCu as local cache, but the PHP instance currently running has APCu disabled |
@@ -134,9 +153,11 @@ Everything here is generated from the data behind [daniele-michelin.com](https:/
 | [Allowed memory size exhausted](errors/php-allowed-memory-size-exhausted.md) | A PHP script used more memory than `memory_limit` allows, so PHP stopped it |
 | [Call to undefined function mysqli_connect()](errors/php-call-to-undefined-function-mysqli-connect.md) | The PHP that runs your page has no `mysqli` extension loaded |
 | [Cannot modify header information - headers already sent](errors/php-cannot-modify-header-information-headers-already-sent.md) | PHP sends HTTP headers (redirect, cookie, session) only before any body output |
+| [Error establishing a database connection](errors/wordpress-error-establishing-a-database-connection.md) | WordPress could not connect to the database |
 | [Maximum execution time exceeded](errors/php-maximum-execution-time-exceeded.md) | A PHP script ran longer than `max_execution_time` (30 seconds by default for web requests) and PHP stopped it |
 | [PHP Parse error: syntax error, unexpected token](errors/php-parse-error-unexpected-token.md) | PHP could not compile the file, so it never runs |
 | [The uploaded file exceeds the upload_max_filesize directive in php.ini](errors/php-uploaded-file-exceeds-upload-max-filesize.md) | PHP rejected the upload because the file is larger than `upload_max_filesize`, or the whole request is larger than `post_max_size` |
+| [There has been a critical error on this website.](errors/wordpress-there-has-been-a-critical-error-on-this-website.md) | A PHP fatal error stopped the page, usually caused by a plugin, a theme or an unsuitable PHP version |
 | [server reached pm.max_children setting](errors/php-fpm-server-reached-pm-max-children.md) | All PHP workers of the pool are busy |
 | [421 4.7.0](errors/smtp-421-4-7-0.md) | The receiving server temporarily refuses more mail from your IP because volume, reputation or authentication look suspicious – messages stay in the queue and are retried later |
 | [450 4.1.8 Sender address rejected: Domain not found](errors/smtp-450-4-1-8-sender-address-rejected-domain-not-found.md) | The receiving server looked up the domain in the sender address and found neither an A nor an MX record, so it refuses the mail with `reject_unknown_sender_domain` |
@@ -157,9 +178,11 @@ Everything here is generated from the data behind [daniele-michelin.com](https:/
 | [SASL authentication failed](errors/postfix-sasl-authentication-failed-no-mechanism-available.md) | Postfix tried to log in at your smart host (relay) and failed |
 | [auth failed](errors/dovecot-imap-login-disconnected-auth-failed.md) | A client logged in to IMAP or POP3 and was refused |
 | [dkim=fail body hash did not verify](errors/dkim-fail-body-hash-did-not-verify.md) | The signature is intact, but the body of the message no longer matches the hash that was signed |
+| [dmarc=none: no DMARC record found](errors/dmarc-none-no-dmarc-record-found.md) | The receiver looked for a TXT record at `_dmarc.` plus your domain and found none, so no DMARC policy applies and you get no reports |
 | [does not resolve to address](errors/postfix-hostname-does-not-resolve-to-address.md) | Postfix found a name for the connecting server's IP via PTR, but that name does not point back to the same IP |
 | [mail for example.com loops back to myself](errors/postfix-mail-for-domain-loops-back-to-myself.md) | Postfix looked up where to send the mail and ended up at itself, so it stops instead of looping forever |
 | [not accepted due to domain's DMARC policy](errors/dmarc-unauthenticated-email-not-accepted-dmarc-policy.md) | The recipient checked your domain's DMARC policy, and the message passed neither SPF nor DKIM in a way that matches the From domain, so it was rejected as the policy says (`p=reject` or `quarantine`) |
+| [spf=permerror: too many DNS lookups](errors/spf-permerror-too-many-dns-lookups.md) | To evaluate an SPF record the receiver may run at most 10 DNS-querying terms (RFC 7208, section 4.6.4) |
 | [status=deferred Connection timed out](errors/postfix-deferred-connect-connection-timed-out.md) | Your mail server cannot open a connection to the recipient's server on port 25, so it keeps the message in the queue and tries again later |
 | [Invalid audience for this Response](errors/saml-invalid-audience-for-this-response.md) | The identity provider addresses its assertion to one audience, the Entity ID of the service provider |
 | [NotBefore](errors/saml-clock-skew-notbefore-timestamp-not-yet-valid.md) | Every SAML assertion is only valid within a time window (NotBefore to NotOnOrAfter) |
@@ -168,6 +191,7 @@ Everything here is generated from the data behind [daniele-michelin.com](https:/
 | [invalid_grant](errors/oidc-invalid-grant-token-endpoint.md) | The identity provider rejects the authorization code or refresh token the client wants to exchange |
 | [redirect_uri_mismatch](errors/oidc-redirect-uri-mismatch-invalid-redirect-uri.md) | In the authorize request the client sends a redirect_uri that is not registered exactly like that at the identity provider |
 | [ERR_CERT_COMMON_NAME_INVALID](errors/net-err-cert-common-name-invalid.md) | The certificate is valid but not issued for this name |
+| [ERR_SSL_PROTOCOL_ERROR](errors/err-ssl-protocol-error-cant-provide-secure-connection.md) | Browser and server could not complete a valid TLS handshake because the reply was not valid TLS |
 | [ERR_SSL_VERSION_OR_CIPHER_MISMATCH](errors/tls-err-ssl-version-or-cipher-mismatch.md) | The browser and the server could not agree on a TLS version or cipher |
 | [Failed to renew certificate](errors/certbot-failed-to-renew-certificate-renewals-failed.md) | Let's Encrypt certificates last a short time, so renewal must work on its own |
 | [NET::ERR_CERT_AUTHORITY_INVALID](errors/net-err-cert-authority-invalid-self-signed.md) | The browser got a certificate but cannot trace it back to a certificate authority it trusts |
@@ -202,7 +226,7 @@ The numbers behind the two rankings, measured weekly from public DNS and HTTP he
 - [HTTP security headers: HSTS, CSP, COOP](https://daniele-michelin.com/data/header-ranking.csv) (CSV) · [JSON](https://daniele-michelin.com/data/header-ranking.json)
 - [All open data](https://daniele-michelin.com/en/open-data/) — scan date, column definitions, suggested citation
 
-The same files live in [`data/`](data/) in this repo. Rows: 102 domains (mail), 98 sites (headers), 638 versions (EOL), 149 error messages (lexicon).
+The same files live in [`data/`](data/) in this repo. Rows: 102 domains (mail), 98 sites (headers), 659 versions (EOL), 173 error messages (lexicon).
 
 ## License
 

@@ -1,16 +1,15 @@
 domain,category,score,grade,http_code,hsts,csp,xcto,frame,referrer,permissions,coop,no_leak
 aruba.it,host,100,A,200,True,True,True,True,True,True,True,True
 mediaworld.it,shop,100,A,403,True,True,True,True,True,True,True,True
+ansa.it,news,95,A,206,True,True,True,True,True,True,False,True
 gov.uk,gov,95,A,206,True,True,True,True,True,True,False,True
 tg24.sky.it,news,95,A,200,True,True,True,True,True,True,False,True
 facebook.com,social,90,A,200,True,True,True,True,False,True,True,True
 instagram.com,social,90,A,200,True,True,True,True,False,True,True,True
-linkedin.com,social,90,A,200,True,True,True,True,False,True,True,True
 whatsapp.com,social,90,A,200,True,True,True,True,False,True,True,True
 youtube.com,social,90,A,200,True,True,True,True,False,True,True,True
 1und1.de,host,85,B,200,True,True,True,True,True,False,False,True
 amazon.de,shop,85,B,200,True,True,True,True,False,True,False,True
-bund.de,gov,85,B,200,True,True,True,True,True,False,False,True
 fastweb.it,host,85,B,200,True,True,True,True,True,False,False,True
 github.com,tech,85,B,206,True,True,True,True,True,False,False,True
 hetzner.com,host,85,B,206,True,True,True,True,True,False,False,True
@@ -19,8 +18,8 @@ stripe.com,tech,80,B,200,True,True,True,True,False,False,True,True
 tiktok.com,social,80,B,200,True,True,True,True,True,False,False,False
 vodafone.it,host,80,B,206,True,True,True,True,True,False,False,False
 cloudflare.com,tech,75,B,200,True,False,True,True,True,True,True,True
-consorsbank.de,bank,75,B,200,True,True,True,True,False,False,False,True
-deutschebahn.com,shop,75,B,200,True,True,True,True,False,False,False,True
+consorsbank.de,bank,75,B,206,True,True,True,True,False,False,False,True
+deutschebahn.com,shop,75,B,206,True,True,True,True,False,False,False,True
 faz.net,news,75,B,200,True,False,True,True,True,True,True,True
 mps.it,bank,75,B,200,True,True,True,True,False,False,False,True
 otto.de,shop,75,B,206,True,True,True,True,False,False,False,True
@@ -36,8 +35,8 @@ postbank.de,bank,70,C,206,True,False,True,True,True,True,False,True
 sparkasse.de,bank,70,C,200,True,False,True,True,True,True,False,True
 web.de,host,70,C,200,True,False,True,True,True,True,False,True
 agid.gov.it,gov,65,C,206,False,True,True,True,True,False,False,True
-ansa.it,news,65,C,200,True,True,False,True,False,False,False,True
 dropbox.com,tech,65,C,200,True,False,True,True,True,False,True,True
+linkedin.com,social,65,C,200,True,False,True,True,False,True,True,True
 mozilla.org,tech,65,C,206,True,False,True,True,True,False,True,True
 spiegel.de,news,65,C,206,True,True,False,True,False,False,False,True
 sueddeutsche.de,news,65,C,200,True,True,False,True,False,False,False,True
@@ -46,7 +45,7 @@ bild.de,news,60,C,200,True,True,True,False,False,False,False,True
 comdirect.de,bank,60,C,401,True,False,True,True,True,False,False,True
 commerzbank.de,bank,60,C,206,True,False,True,True,True,False,False,True
 dhl.de,shop,60,C,200,True,False,True,True,True,False,False,True
-n26.com,bank,60,C,200,True,False,True,True,False,True,False,True
+n26.com,bank,60,C,302,True,False,True,True,False,True,False,True
 nextcloud.com,tech,60,C,200,True,False,True,True,True,False,False,True
 paypal.com,bank,60,C,200,True,False,True,True,False,True,False,True
 tagesschau.de,news,60,C,200,True,False,True,True,False,True,False,True
@@ -63,6 +62,7 @@ bbc.com,news,50,D,206,True,False,True,True,False,False,False,True
 dkb.de,bank,50,D,200,True,False,True,True,False,False,False,True
 europa.eu,gov,50,D,206,True,False,True,True,False,False,False,True
 inps.it,gov,50,D,206,True,False,True,True,False,False,False,True
+intesasanpaolo.com,bank,50,D,206,True,False,True,True,False,False,False,True
 lidl.de,shop,50,D,200,True,False,True,True,False,False,False,True
 mediolanum.com,bank,50,D,200,True,False,True,True,False,False,False,True
 netflix.com,shop,50,D,200,True,False,True,True,False,False,False,True
@@ -73,7 +73,6 @@ fineco.it,bank,45,D,206,True,False,True,True,False,False,False,False
 iliad.it,host,45,D,200,False,True,False,True,False,False,False,True
 openai.com,tech,45,D,206,True,False,True,True,False,False,False,False
 rai.it,news,45,D,200,True,False,True,False,True,False,False,True
-intesasanpaolo.com,bank,40,D,206,True,False,False,True,False,False,False,True
 mediamarkt.de,shop,40,D,200,True,False,False,True,False,False,False,True
 register.it,host,40,D,200,True,False,False,True,False,False,False,True
 bundesregierung.de,gov,35,D,206,True,False,True,False,False,False,False,True
@@ -83,6 +82,7 @@ lastampa.it,news,30,F,200,False,True,False,False,False,False,False,True
 ovhcloud.com,host,30,F,206,False,False,True,True,False,False,False,True
 repubblica.it,news,30,F,200,False,True,False,False,False,False,False,True
 trenitalia.com,shop,30,F,200,False,False,True,True,False,False,False,True
+bund.de,gov,25,F,503,True,False,False,False,False,False,False,True
 ebay.de,shop,25,F,403,True,False,False,False,False,False,False,True
 ionos.de,host,25,F,206,True,False,False,False,False,False,False,True
 telekom.de,host,25,F,403,True,False,False,False,False,False,False,True
